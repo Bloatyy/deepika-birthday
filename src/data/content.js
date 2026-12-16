@@ -234,12 +234,13 @@ export const letter = {
   envelopeLabel: 'For {herName} · {nickname}',
   greeting: 'Dear {herName},',
   paragraphs: [
-    'Happy Birthday, {nickname}!',
-    'I don’t think words will ever be enough to explain how special you are to me. But I hope this little collection of memories reminds you of how much happiness you bring into my life.',
-    'Thank you for being you. I hope this year brings you everything you’ve been wishing for and so much more.',
-    'You deserve all the happiness in the world.',
+    "I genuinely enjoy spending time with you, irritating you and making you angry. Especially when you say “pit jaega ab” 😂. At that moment, I know bas ab isse zyada bola toh meri khair nahi!",
+    "Jokes apart, I really appreciate the person you are. Tu jo saamne hai, wahi muh pe hai, and I like that about you. I know you don’t show much emotion, but the way you scold me whenever I make a mistake, I know it’s always for my own good. Thank you for that and for all the little moments.",
+    "I know main bhi zyada express nahi karta, thoda nervous ho jaata hoon, but I hope you know that I genuinely value you.",
+    "Bas aise hi rehna, mujhe daantna, aur mujhe irritate karne ka mauka dete rehna. 😂",
+    "A very Happy Birthday, Panda! 🐼⁠❤️",
   ],
-  signOff: 'With love,',
+  signOff: 'Your friend,',
   signature: '{yourName}',
 }
 

@@ -57,10 +57,11 @@ export const countdown = {
 
 /* ───────────────────────────────────────────────────────────────── 3. MUSIC */
 export const music = {
-  // A cheerful party loop is already included (public/music/background.wav). To use your own song,
-  // drop it into public/music/ and point `src` at it (mp3, m4a or wav all work).
-  src: 'music/background.wav',
-  volume: 0.8, // 0 – 1 (iPhones ignore this and play at the track's own level)
+  // The song that plays (and loops) for the whole experience. If this file isn't present, `fallbackSrc` plays instead,
+  // so the site always has music. mp3 / m4a / wav all work.
+  src: 'music/flashing-lights.mp3',
+  fallbackSrc: 'music/background.wav', // the included cheerful party loop
+  volume: 0.55, // 0 – 1 (iPhones ignore this and play at the track's own level)
   // No mp3 there yet? The site plays a cheerful built-in party loop instead (upbeat, friends-and-fun vibe), so the
   // sound toggle always works. Set to false to hide the toggle until you add a file.
   useBuiltInMelodyIfMissing: true,

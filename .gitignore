@@ -3,3 +3,6 @@ dist
 .originals
 *.log
 .DS_Store
+
+# Copyrighted song: kept out of the public repo (the site falls back to the built-in loop)
+public/music/flashing-lights.mp3

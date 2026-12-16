@@ -44,7 +44,9 @@ function createFileEngine(src, volume, onBlocked) {
 }
 
 export function AudioProvider({ children }) {
-  const hasFile = fileExists(music.src)
+  // First track that actually exists: your song, otherwise the built-in loop file.
+  const track = [music.src, music.fallbackSrc].find((p) => p && fileExists(p))
+  const hasFile = !!track
   const available = hasFile || music.useBuiltInMelodyIfMissing
 
   const [enabled, setEnabled] = useState(false) // what the person chose
@@ -63,7 +65,7 @@ export function AudioProvider({ children }) {
       setEnabled(false)
     }
     if (hasFile) {
-      const eng = createFileEngine(music.src, music.volume, blocked)
+      const eng = createFileEngine(track, music.volume, blocked)
       // File can't be decoded / 404 → fall back to the built-in melody if allowed.
       eng.el.addEventListener('error', () => {
         if (!music.useBuiltInMelodyIfMissing) return blocked()
@@ -75,7 +77,7 @@ export function AudioProvider({ children }) {
       engineRef.current = createHappyTune({ volume: music.volume })
     }
     return engineRef.current
-  }, [hasFile])
+  }, [hasFile, track])
 
   // Re-evaluate whether sound should be audible right now.
   const apply = useCallback(

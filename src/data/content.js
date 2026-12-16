@@ -32,7 +32,7 @@ export const countdown = {
    * Set to `true` to bypass the countdown timer and open straight into the birthday experience.
    * Switch back to `false` when you're ready to enforce the midnight timer.
    */
-  bypass: true,
+  bypass: false,
 
   /**
    * The moment the surprise opens. ALWAYS include the UTC offset so it can never be misread:

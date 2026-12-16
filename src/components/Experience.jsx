@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { jumpTo } from '../lib/hooks'
+import { useAudio } from '../lib/audio'
 import { clearConfetti } from '../lib/confetti'
 import Atmosphere from './Atmosphere'
 import BirthdayReveal from './BirthdayReveal'
@@ -17,6 +18,7 @@ export default function Experience({ cinematic }) {
   const [curtain, setCurtain] = useState(false)
   const journeyRef = useRef(null)
   const timers = useRef([])
+  const { start: startMusic } = useAudio()
 
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
@@ -39,8 +41,10 @@ export default function Experience({ cinematic }) {
   }, [])
 
   const begin = useCallback(() => {
-    if (!begun && !curtain) goToJourney(() => setBegun(true))
-  }, [begun, curtain, goToJourney])
+    if (begun || curtain) return
+    startMusic() // runs inside her tap, so browsers allow the sound; plays (and loops) for the whole journey
+    goToJourney(() => setBegun(true))
+  }, [begun, curtain, goToJourney, startMusic])
 
   const replay = useCallback(() => {
     if (!curtain) goToJourney(() => setRun((r) => r + 1))

@@ -23,7 +23,7 @@ export const site = {
   birthdayPageTitle: 'Happy Birthday, {herName} ✦', // browser-tab title after midnight
   herName: 'Deepika', // ← her name
   nickname: 'Panda', // ← her nickname (used for the cute little touches)
-  yourName: '[Your Name]', // ← your name (letter sign-off + the ending screen)
+  yourName: 'Lakshya', // ← your name (letter sign-off + the ending screen)
 }
 
 /* ─────────────────────────────────────────────────────────── 2. COUNTDOWN */

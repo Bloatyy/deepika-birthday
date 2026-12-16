@@ -53,6 +53,7 @@ export function AudioProvider({ children }) {
 
   const engineRef = useRef(null)
   const flags = useRef({ enabled: false, ducked: false, hidden: false })
+  const choice = useRef(null) // 'on' | 'off' once she has used the button herself
 
   const ensureEngine = useCallback(() => {
     if (engineRef.current) return engineRef.current
@@ -96,8 +97,22 @@ export function AudioProvider({ children }) {
       /* not supported – fine */
     }
     flags.current.enabled = !flags.current.enabled
+    choice.current = flags.current.enabled ? 'on' : 'off'
     setEnabled(flags.current.enabled)
     apply() // called synchronously inside the click so browsers allow audio to start
+  }, [apply, available])
+
+  // Called from a tap (the "memory lane" button): start the music for the journey unless she already turned it off.
+  const start = useCallback(() => {
+    if (!available || flags.current.enabled || choice.current === 'off') return
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = 'playback'
+    } catch {
+      /* not supported – fine */
+    }
+    flags.current.enabled = true
+    setEnabled(true)
+    apply()
   }, [apply, available])
 
   const duck = useCallback(
@@ -127,8 +142,8 @@ export function AudioProvider({ children }) {
   }, [apply])
 
   const value = useMemo(
-    () => ({ available, enabled, playing: enabled && !ducked && !tabHidden, ducked, toggle, duck }),
-    [available, enabled, ducked, tabHidden, toggle, duck],
+    () => ({ available, enabled, playing: enabled && !ducked && !tabHidden, ducked, toggle, start, duck }),
+    [available, enabled, ducked, tabHidden, toggle, start, duck],
   )
 
   return <AudioContextValue.Provider value={value}>{children}</AudioContextValue.Provider>

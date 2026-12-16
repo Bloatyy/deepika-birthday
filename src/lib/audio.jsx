@@ -1,0 +1,124 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { music } from '../data/content'
+import { asset, fileExists } from './media'
+import { createHappyTune } from './synth'
+
+const AudioContextValue = createContext(null)
+export const useAudio = () => useContext(AudioContextValue)
+
+/** Background track from public/music (fades in/out, loops). */
+function createFileEngine(src, volume, onBlocked) {
+  const el = new Audio(asset(src))
+  el.loop = true
+  el.preload = 'auto'
+  el.volume = 0
+  let raf = 0
+  const fadeTo = (to, ms, then) => {
+    cancelAnimationFrame(raf)
+    const from = el.volume
+    const t0 = performance.now()
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / ms)
+      el.volume = Math.max(0, Math.min(1, from + (to - from) * k))
+      if (k < 1) raf = requestAnimationFrame(step)
+      else then?.()
+    }
+    raf = requestAnimationFrame(step)
+  }
+  return {
+    el,
+    setPlaying(on, { immediate = false } = {}) {
+      if (on) {
+        const p = el.play()
+        p?.catch(onBlocked)
+        fadeTo(volume, 1800)
+      } else if (immediate) {
+        cancelAnimationFrame(raf)
+        el.pause()
+        el.volume = 0
+      } else {
+        fadeTo(0, 700, () => el.pause())
+      }
+    },
+  }
+}
+
+export function AudioProvider({ children }) {
+  const hasFile = fileExists(music.src)
+  const available = hasFile || music.useBuiltInMelodyIfMissing
+
+  const [enabled, setEnabled] = useState(false) // what the person chose
+  const [ducked, setDucked] = useState(false) // a video with sound is playing
+  const [tabHidden, setTabHidden] = useState(false)
+
+  const engineRef = useRef(null)
+  const flags = useRef({ enabled: false, ducked: false, hidden: false })
+
+  const ensureEngine = useCallback(() => {
+    if (engineRef.current) return engineRef.current
+    const blocked = () => {
+      // The browser refused to start audio – reflect that honestly in the UI.
+      flags.current.enabled = false
+      setEnabled(false)
+    }
+    if (hasFile) {
+      const eng = createFileEngine(music.src, music.volume, blocked)
+      // File can't be decoded / 404 → fall back to the built-in melody if allowed.
+      eng.el.addEventListener('error', () => {
+        if (!music.useBuiltInMelodyIfMissing) return blocked()
+        engineRef.current = createHappyTune({ volume: music.volume })
+        engineRef.current.setPlaying(flags.current.enabled && !flags.current.ducked && !flags.current.hidden)
+      })
+      engineRef.current = eng
+    } else {
+      engineRef.current = createHappyTune({ volume: music.volume })
+    }
+    return engineRef.current
+  }, [hasFile])
+
+  // Re-evaluate whether sound should be audible right now.
+  const apply = useCallback(
+    (opts) => {
+      const f = flags.current
+      const want = f.enabled && !f.ducked && !f.hidden
+      if (!want && !engineRef.current) return
+      ensureEngine().setPlaying(want, opts)
+    },
+    [ensureEngine],
+  )
+
+  const toggle = useCallback(() => {
+    if (!available) return
+    flags.current.enabled = !flags.current.enabled
+    setEnabled(flags.current.enabled)
+    apply() // called synchronously inside the click so browsers allow audio to start
+  }, [apply, available])
+
+  const duck = useCallback(
+    (on) => {
+      if (flags.current.ducked === on) return
+      flags.current.ducked = on
+      setDucked(on)
+      apply()
+    },
+    [apply],
+  )
+
+  // Never keep playing in a background tab / locked phone.
+  useEffect(() => {
+    const onVis = () => {
+      flags.current.hidden = document.hidden
+      setTabHidden(document.hidden)
+      apply({ immediate: document.hidden })
+    }
+    document.addEventListener('visibilitychange', onVis)
+    return () => document.removeEventListener('visibilitychange', onVis)
+  }, [apply])
+
+  const value = useMemo(
+    () => ({ available, enabled, playing: enabled && !ducked && !tabHidden, ducked, toggle, duck }),
+    [available, enabled, ducked, tabHidden, toggle, duck],
+  )
+
+  return <AudioContextValue.Provider value={value}>{children}</AudioContextValue.Provider>
+}

@@ -4,7 +4,6 @@ import ProgressIndicator from './ProgressIndicator'
 import Intro from './sections/Intro'
 import Gallery from './sections/Gallery'
 import Scenes from './sections/Scenes'
-import LittleThings from './sections/LittleThings'
 import Surprise from './sections/Surprise'
 import Letter from './sections/Letter'
 import Ending from './sections/Ending'
@@ -19,7 +18,6 @@ export default function Journey({ onReplay }) {
         <Intro />
         <Gallery />
         <Scenes />
-        <LittleThings />
         <Surprise />
         <Letter />
         <Ending onReplay={onReplay} />

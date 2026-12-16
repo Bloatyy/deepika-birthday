@@ -57,8 +57,10 @@ export const countdown = {
 
 /* ───────────────────────────────────────────────────────────────── 3. MUSIC */
 export const music = {
-  src: 'music/background.mp3', // ← put your soundtrack at public/music/background.mp3
-  volume: 0.55, // 0 – 1
+  // A cheerful party loop is already included (public/music/background.wav). To use your own song,
+  // drop it into public/music/ and point `src` at it (mp3, m4a or wav all work).
+  src: 'music/background.wav',
+  volume: 0.8, // 0 – 1 (iPhones ignore this and play at the track's own level)
   // No mp3 there yet? The site plays a cheerful built-in party loop instead (upbeat, friends-and-fun vibe), so the
   // sound toggle always works. Set to false to hide the toggle until you add a file.
   useBuiltInMelodyIfMissing: true,
@@ -91,7 +93,6 @@ export const gallery = {
   chapters: [
     {
       title: 'The little moments',
-      subtitle: 'The ones nobody plans — and I remember best.',
       photos: [
         { src: 'images/memory1.jpg', frame: 'polaroid', caption: 'Panda ears, zero regrets', note: 'Some people try things on. You commit to the bit.' },
         { src: 'images/memory3.jpg', frame: 'vintage', caption: 'Hiding behind the straw', note: 'A camera appears and the drink becomes a shield. It never works, and it is perfect.' },
@@ -100,15 +101,13 @@ export const gallery = {
       ],
     },
     {
-      title: 'The unforgettable days',
-      subtitle: 'Dressed up, lights low, a night worth replaying.',
+      title: 'The time we spent together',
       photos: [
         { src: 'images/memory2.jpg', frame: 'gold', caption: 'All dressed up', note: 'Black, sparkle, a room full of people — and I only noticed one.' },
       ],
     },
     {
       title: 'The random memories',
-      subtitle: 'Nothing special happened. Everything was special.',
       photos: [
         { src: 'images/memory8.jpg', frame: 'tape', caption: 'Caught in the glass', note: 'Smudged door, bright afternoon, a reflection I would not trade.' },
         { src: 'images/memory4.jpg', frame: 'arch', caption: 'Very serious business', note: 'The glasses-and-angry-emoji era. Please never delete this one.' },
@@ -116,8 +115,7 @@ export const gallery = {
     },
     // {
     //   title: 'Moments worth keeping forever',
-    //   subtitle: '…',
-    //   photos: [ { src: 'images/memory9.jpg', caption: '…', note: '…' } ],
+        //   photos: [ { src: 'images/memory9.jpg', caption: '…', note: '…' } ],
     // },
   ],
 }
@@ -163,8 +161,8 @@ export const videos = {
     {
       src: 'videos/memory5.mp4',
       orientation: 'portrait',
-      title: 'Shades on, mall mode',
-      caption: 'Sunglasses indoors. Zero regrets.',
+      title: 'The first time we met',
+      caption: 'Where it all started.',
       message: '',
     },
     {
@@ -185,25 +183,6 @@ export const videos = {
   ],
 }
 
-/* ─────────────────────────────────────────────── 8. LITTLE THINGS THAT MATTER
-   Each item becomes a little envelope. `label` is written on the front,
-   `message` is what you read when you open it. Add or remove groups and items freely. */
-export const littleThings = {
-  eyebrow: 'The small stuff',
-  title: 'Little things that matter',
-  subtitle: 'Three little letters. Tap an envelope.',
-  groups: [
-    {
-      title: 'Reasons you’re the best',
-      items: [
-        { label: 'your smile', message: 'It shows up and the whole room gets happier. Seriously contagious — nobody stays grumpy around you.' },
-        { label: 'your laugh', message: 'Loud, real and totally infectious. I’ve laughed at things that weren’t even funny, just because you were laughing.' },
-        { label: 'the panda in you', message: 'Panda ears in a shop? Obviously. You’re always up for something silly, and that’s exactly what makes hanging out with you so much fun, {nickname}!' },
-      ],
-    },
-  ],
-}
-
 /* ──────────────────────────────────────────────────── 9. THE INTERACTIVE GIFT */
 export const surprise = {
   eyebrow: 'One more thing',
@@ -220,9 +199,9 @@ export const surprise = {
   // Hidden memory shown after "One last surprise?"
   extra: {
     photo: 'images/memory5.jpg',
-    eyebrow: 'The one I almost didn’t show you',
-    title: 'My favourite kind of day',
-    message: 'The ordinary kind, with you somewhere in it.',
+    eyebrow: 'One last one',
+    title: 'Good times, good friends',
+    message: 'Here’s to many more laughs together, {nickname}!',
   },
 }
 
@@ -247,7 +226,7 @@ export const letter = {
 /* ───────────────────────────────────────────────────────────── 11. THE ENDING */
 export const ending = {
   line: 'And this is just another beginning...',
-  sub: 'Happy Birthday, {herName} — my favourite {nickname}.',
+  sub: 'Happy Birthday, {herName} ({nickname})',
   replay: 'Replay our memories',
   credit: 'made by hand, for you — {yourName}',
 }
@@ -259,7 +238,6 @@ export const secrets = {
   items: [
     { id: 'intro', message: 'You found a tiny star, {nickname}. Make a wish — I already made mine for you.' },
     { id: 'gallery', message: 'Psst… every photo here is a favourite. I couldn’t pick, so I didn’t.' },
-    { id: 'things', message: 'There are a hundred more little things, {nickname}. I just ran out of envelopes.' },
     { id: 'ending', message: 'Secret ending: I would do this all over again. Every year.' },
   ],
 }

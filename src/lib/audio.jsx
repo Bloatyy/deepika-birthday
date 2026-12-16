@@ -89,6 +89,12 @@ export function AudioProvider({ children }) {
 
   const toggle = useCallback(() => {
     if (!available) return
+    // iPhone: play as "media" so the silent switch doesn't mute the music (Safari 16.4+)
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = 'playback'
+    } catch {
+      /* not supported – fine */
+    }
     flags.current.enabled = !flags.current.enabled
     setEnabled(flags.current.enabled)
     apply() // called synchronously inside the click so browsers allow audio to start
@@ -103,6 +109,11 @@ export function AudioProvider({ children }) {
     },
     [apply],
   )
+
+  // Start loading the track right away, so the first tap on a phone plays instantly.
+  useEffect(() => {
+    if (hasFile) ensureEngine()
+  }, [hasFile, ensureEngine])
 
   // Never keep playing in a background tab / locked phone.
   useEffect(() => {

@@ -20,7 +20,7 @@ export default function Ending({ onReplay }) {
           {words.map((w, i) => {
             const last = i === words.length - 1
             return (
-              <motion.span key={i} initial={{ opacity: 0, y: 24, filter: 'blur(12px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: true, amount: 0.6 }} transition={{ duration: 1.6, delay: i * 0.32, ease: EASE }} className={`inline-block ${last ? 'text-gold [text-shadow:0_0_50px_rgba(255,158,196,.5)]' : ''}`}>
+              <motion.span key={i} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.6 }} transition={{ duration: 1.6, delay: i * 0.32, ease: EASE }} className={`inline-block ${last ? 'text-gold [text-shadow:0_0_50px_rgba(255,158,196,.5)]' : ''}`}>
                 {w}
                 {i < words.length - 1 ? ' ' : ''}
               </motion.span>

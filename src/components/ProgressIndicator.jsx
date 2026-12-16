@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useMotionValue, useMotionValueEvent, useScroll, useSpring } from 'framer-motion'
 import { clamp } from '../lib/hooks'
 
@@ -17,6 +17,7 @@ export default function ProgressIndicator({ containerRef }) {
   const railTarget = useMotionValue(0)
   const rail = useSpring(railTarget, { stiffness: 120, damping: 26, mass: 0.5 })
   const [chapters, setChapters] = useState([])
+  const span = useRef(1) // scrollable height, cached (reading scrollHeight on every scroll forces layout)
   const [active, setActive] = useState(0)
   const [visible, setVisible] = useState(false)
 
@@ -24,6 +25,7 @@ export default function ProgressIndicator({ containerRef }) {
     const root = containerRef.current
     if (!root) return
     const rootTop = root.getBoundingClientRect().top
+    span.current = Math.max(1, root.scrollHeight - window.innerHeight)
     setChapters(
       [...root.querySelectorAll('[data-chapter]')].map((el) => ({
         id: el.dataset.chapter,
@@ -49,7 +51,7 @@ export default function ProgressIndicator({ containerRef }) {
     (p) => {
       const root = containerRef.current
       if (!root || !chapters.length) return
-      const scrollTop = p * Math.max(1, root.scrollHeight - window.innerHeight)
+      const scrollTop = p * span.current
       const probe = scrollTop + window.innerHeight * 0.5
       let idx = 0
       chapters.forEach((c, i) => {

@@ -45,7 +45,7 @@ export default function Letter() {
   return (
     <section id="letter" data-chapter="letter" data-label="The letter" className="relative flex min-h-[100dvh] items-center justify-center overflow-hidden px-4 py-28">
       {/* warm candle-light */}
-      <div aria-hidden className="absolute inset-0 animate-flicker bg-[radial-gradient(60%_50%_at_50%_52%,rgba(255,170,205,0.13),transparent_70%)]" />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_52%,rgba(255,170,205,0.13),transparent_70%)]" />
       {stage === 'open' && (
         <>
           <Particles kind="ember" count={18} travel="100vh" />
@@ -87,7 +87,7 @@ export default function Letter() {
             <span aria-hidden className="pointer-events-none absolute inset-x-0 top-1/3 h-px bg-gradient-to-r from-transparent via-black/10 to-transparent" />
             <span aria-hidden className="pointer-events-none absolute inset-x-0 top-2/3 h-px bg-gradient-to-r from-transparent via-black/10 to-transparent" />
             <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[3px] bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,225,240,.45),transparent_60%)]" />
-            <span aria-hidden className="pointer-events-none absolute -inset-24 -z-10 animate-flicker rounded-full bg-[radial-gradient(closest-side,rgba(255,170,205,.3),transparent)]" />
+            <span aria-hidden className="pointer-events-none absolute -inset-24 -z-10 rounded-full bg-[radial-gradient(closest-side,rgba(255,170,205,.3),transparent)]" />
 
             <Written delay={0.3} className="text-[2.6rem] leading-none text-[#a8346a] sm:text-[3.2rem]">
               {fill(letter.greeting)}
@@ -95,7 +95,7 @@ export default function Letter() {
 
             <div className="mt-8 space-y-6 sm:mt-10">
               {letter.paragraphs.map((p, i) => (
-                <motion.p key={i} initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 1.3, delay: t0 + i * PARA_GAP, ease: EASE }} className="font-display text-[1.3rem] font-medium leading-[1.65] text-ink sm:text-[1.55rem]">
+                <motion.p key={i} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.3, delay: t0 + i * PARA_GAP, ease: EASE }} className="font-display text-[1.3rem] font-medium leading-[1.65] text-ink sm:text-[1.55rem]">
                   {fill(p)}
                 </motion.p>
               ))}

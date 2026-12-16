@@ -4,7 +4,7 @@
  * Everything is synthesised with the Web Audio API, so there is nothing to download.
  * (Want a real song instead? Drop it at public/music/background.mp3.)
  */
-export function createHappyTune({ volume = 0.5 } = {}) {
+export function createHappyTune({ volume = 0.5, context = null } = {}) {
   let ctx = null
   let master = null
   let dry = null
@@ -35,7 +35,7 @@ export function createHappyTune({ volume = 0.5 } = {}) {
 
   function init() {
     const AC = window.AudioContext || window.webkitAudioContext
-    ctx = new AC()
+    ctx = context || new AC() // `context` lets us render this tune to a file with an OfflineAudioContext
     master = ctx.createGain()
     master.gain.value = 0
     const comp = ctx.createDynamicsCompressor()
@@ -219,6 +219,16 @@ export function createHappyTune({ volume = 0.5 } = {}) {
   }
 
   return {
+    eighth: EIGHTH,
+    /** Schedules `steps` eighth-notes from time 0 into the (offline) context – used to bake public/music/background.wav. */
+    renderOffline(steps, t0 = 0.02) {
+      if (!ctx) init()
+      master.gain.value = volume
+      for (let i = 0; i < steps; i++) {
+        step = i
+        scheduleStep(t0 + i * EIGHTH)
+      }
+    },
     /** Must be called from a user gesture the first time. */
     setPlaying(on, { immediate = false } = {}) {
       wantPlaying = on

@@ -46,13 +46,14 @@ export default function Starfield({ className = '', density = 1, dust = 24, shoo
 
     const build = () => {
       const r = canvas.getBoundingClientRect()
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const phone = window.innerWidth < 640
+      const dpr = Math.min(window.devicePixelRatio || 1, phone ? 1.5 : 2)
       w = r.width
       h = r.height
       canvas.width = Math.max(1, Math.round(w * dpr))
       canvas.height = Math.max(1, Math.round(h * dpr))
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      const n = Math.min(420, Math.round(((w * h) / 9500) * density))
+      const n = Math.min(phone ? 140 : 420, Math.round(((w * h) / 9500) * density))
       stars = Array.from({ length: n }, () => ({
         x: rnd(0, w),
         y: rnd(0, h),
@@ -62,7 +63,7 @@ export default function Starfield({ className = '', density = 1, dust = 24, shoo
         p: rnd(0, 6.283),
         warm: Math.random() < 0.2,
       }))
-      motes = Array.from({ length: dust }, () => ({
+      motes = Array.from({ length: phone ? Math.ceil(dust / 2) : dust }, () => ({
         x: rnd(0, w),
         y: rnd(0, h),
         r: rnd(2, 6),
@@ -139,9 +140,11 @@ export default function Starfield({ className = '', density = 1, dust = 24, shoo
       }
     }
 
+    // the sky moves slowly, so 30 fps looks identical and halves the work
     const loop = (now) => {
       raf = requestAnimationFrame(loop)
-      const dt = Math.min(0.05, (now - last) / 1000)
+      if (now - last < 30) return
+      const dt = Math.min(0.06, (now - last) / 1000)
       last = now
       draw(dt)
     }

@@ -40,7 +40,6 @@ Everything lives in **[`src/data/content.js`](src/data/content.js)**, with comme
 | Opening lines | `intro` |
 | Photo chapters, captions, notes, frames | `gallery` |
 | Video scenes (title, caption, message) | `videos` |
-| Envelopes ("little things") | `littleThings` |
 | Gift box + "one last surprise" | `surprise` |
 | **The final letter (all of it)** | `letter` |
 | Ending screen & replay button | `ending` |
@@ -53,7 +52,7 @@ Everything lives in **[`src/data/content.js`](src/data/content.js)**, with comme
 public/
   images/   memory1.jpg  memory2.jpg  …     your photos
   videos/   memory1.mp4  memory2.mp4  …     your videos
-  music/    background.mp3                  optional soundtrack
+  music/    background.wav                  soundtrack (a cheerful loop is included – replace it with your own song)
 ```
 
 Paths in `content.js` are relative to `public/` — e.g. `src: 'images/memory3.jpg'`.
@@ -80,9 +79,7 @@ when one ends. A listed video that isn't in `public/videos/` shows a "your video
 **while you're editing** and is quietly left out of the live build. No videos at all → the whole
 scenes section is skipped.
 
-**Music** — drop `public/music/background.mp3` in. Until you do, a cheerful built-in upbeat loop plays
-when she taps the sound button (set `useBuiltInMelodyIfMissing: false` to hide the button instead).
-Music pauses automatically while a video with sound is playing, and when the tab is hidden.
+**Music** — `public/music/background.wav` is a cheerful party loop that plays when she taps the sound button. Want your own song? Drop an mp3/m4a/wav into `public/music/` and change `music.src` in `content.js`. It's played as normal audio, so it works on iPhones (even with the silent switch on) and Android. Music pauses automatically while a video with sound is playing, and when the tab is hidden.
 
 ---
 

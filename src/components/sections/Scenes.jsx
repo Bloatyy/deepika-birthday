@@ -155,18 +155,16 @@ function SceneVideo({ scene, index, total, group, onEnded }) {
     else v.webkitEnterFullscreen?.() // iPhone Safari
   }
 
-  // Width follows the video's real shape and never exceeds 70% of the screen height or the column.
-  const width = `calc(70dvh * ${ratio} + ${portrait ? 40 : 0}px)`
-
+  // Width follows the video's real shape and never exceeds 70% of the screen height or the column (see .scene-frame in index.css).
   return (
-    <div ref={frameRef} className="relative mx-auto" style={{ width, maxWidth: '100%' }}>
+    <div ref={frameRef} className="scene-frame relative mx-auto" style={{ '--r': ratio, '--pad': portrait ? '40px' : '0px' }}>
       <div className="relative bg-[#0a0a0c] shadow-lift ring-1 ring-gold/20">
         <div className={portrait ? 'grid grid-cols-[20px_1fr_20px] py-0' : 'py-0'}>
           {portrait ? <Strip vertical /> : <Strip />}
           <div
             ref={boxRef}
             className="fs-target group/video relative overflow-hidden bg-black"
-            style={{ aspectRatio: ratio, containerType: turned ? 'size' : undefined }}
+            style={{ aspectRatio: ratio }}
             onClick={(e) => (e.target === e.currentTarget || e.target === videoRef.current) && toggle()}
           >
             <video
@@ -176,11 +174,11 @@ function SceneVideo({ scene, index, total, group, onEnded }) {
               preload="metadata"
               playsInline
               muted
-              className={turned ? 'absolute left-1/2 top-1/2 object-contain' : 'absolute inset-0 h-full w-full object-contain'}
+              className={turned ? 'turned-video absolute left-1/2 top-1/2 max-w-none object-contain' : 'absolute inset-0 h-full w-full object-contain'}
               style={
                 rot
                   ? turned
-                    ? { transform: `translate(-50%, -50%) rotate(${rot}deg)`, width: '100cqh', height: '100cqw' }
+                    ? { transform: `translate(-50%, -50%) rotate(${rot}deg)`, width: `${100 / ratio}%`, height: `${100 * ratio}%` } // swap width/height so the turned clip fills its frame exactly
                     : { transform: `rotate(${rot}deg)` }
                   : undefined
               }
@@ -298,13 +296,13 @@ function Scene({ scene, index, total, group, onEnded }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 1.2, ease: EASE }}
-      className={`mx-auto flex max-w-5xl scroll-mt-10 flex-col items-center gap-9 px-5 ${portrait ? `md:items-center md:gap-14 ${flip ? 'md:flex-row-reverse' : 'md:flex-row'}` : ''}`}
+      className={`mx-auto flex w-full max-w-5xl scroll-mt-10 flex-col items-center gap-9 px-5 ${portrait ? `md:items-center md:gap-14 ${flip ? 'md:flex-row-reverse' : 'md:flex-row'}` : ''}`}
     >
       <div className={portrait ? 'w-full md:w-auto md:shrink-0' : 'w-full'}>
         {scene.missing ? <Placeholder scene={scene} ratio={ratio} /> : <SceneVideo scene={scene} index={index} total={total} group={group} onEnded={onEnded} />}
       </div>
 
-      <div className={`w-full max-w-md ${portrait ? 'text-center md:text-left' : 'text-center'}`}>
+      <div className={`w-full min-w-0 max-w-md break-words ${portrait ? 'text-center md:text-left' : 'text-center'}`}>
         <p className="eyebrow inline-flex items-center gap-2.5">
           <Clapperboard size={14} aria-hidden /> Scene {String(index + 1).padStart(2, '0')}
           <span className="text-cream/30">/ {String(total).padStart(2, '0')}</span>

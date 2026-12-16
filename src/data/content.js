@@ -67,8 +67,8 @@ export const music = {
 /* ──────────────────────────────────────────────────────── 4. BIRTHDAY REVEAL */
 export const birthday = {
   headline: 'Happy Birthday!',
-  nickname: 'a.k.a. {nickname} 🐼', // small line under her name on the hero screen
-  message: 'I made you something, {nickname}. Take your time with it.',
+  // nickname: 'a.k.a. {nickname} 🐼', // (optional) small line under her name – switched off on purpose
+  message: 'I made you something. Take your time with it.',
   button: "Let's take a little trip down memory lane",
 }
 
@@ -104,7 +104,6 @@ export const gallery = {
       subtitle: 'Dressed up, lights low, a night worth replaying.',
       photos: [
         { src: 'images/memory2.jpg', frame: 'gold', caption: 'All dressed up', note: 'Black, sparkle, a room full of people — and I only noticed one.' },
-        { src: 'images/memory7.jpg', frame: 'polaroid', caption: 'Flash on, filter off', note: 'Midnight, a car park, terrible lighting. Somehow still my favourite.' },
       ],
     },
     {
@@ -127,6 +126,7 @@ export const gallery = {
    Put your videos in public/videos/ and list them here, in the order they should play.
    orientation: 'portrait' | 'landscape' – only a hint until the video loads (the real shape
    is detected automatically, so nothing is ever stretched). `message` is optional.
+   rotate: optional – turns a clip that was filmed sideways upright (90, -90 or 180).
    TIP: convert phone videos to H.264 so they play everywhere — see README.md.            */
 export const videos = {
   eyebrow: 'Scenes from us',
@@ -135,15 +135,51 @@ export const videos = {
     {
       src: 'videos/memory1.mp4',
       orientation: 'portrait',
-      title: 'Placeholder · the first scene',
-      caption: 'A few seconds I keep replaying.',
-      message: 'Write a little note about this moment here — it shows up under the video.',
+      title: 'Panda mode: on',
+      caption: 'Panda ears, a giant plushie and the biggest smile.',
+      message: 'Honestly, the most Panda thing ever.',
     },
     {
       src: 'videos/memory2.mp4',
+      orientation: 'portrait',
+      title: 'Trying not to laugh',
+      caption: 'Hand over mouth, giggles incoming.',
+      message: '',
+    },
+    {
+      src: 'videos/memory3.mp4',
+      orientation: 'portrait',
+      title: 'Plot twist: the camera flips',
+      caption: 'One minute it’s a selfie, the next it’s a world tour.',
+      message: '',
+    },
+    {
+      src: 'videos/memory4.mp4',
       orientation: 'landscape',
-      title: 'Placeholder · the second scene',
-      caption: 'Add a short caption for this one.',
+      title: 'Night out',
+      caption: 'Bright lights, noise, and the good kind of chaos.',
+      message: '',
+    },
+    {
+      src: 'videos/memory5.mp4',
+      orientation: 'portrait',
+      title: 'Shades on, mall mode',
+      caption: 'Sunglasses indoors. Zero regrets.',
+      message: '',
+    },
+    {
+      src: 'videos/memory6.mp4',
+      orientation: 'landscape',
+      rotate: -90, // this clip was filmed sideways – turned upright here (use 90 / -90 / 180)
+      title: 'Peace signs & giggles',
+      caption: 'A very serious photoshoot. Very.',
+      message: 'Best crew, best chaos.',
+    },
+    {
+      src: 'videos/memory7.mp4',
+      orientation: 'portrait',
+      title: 'Fresh air, no plans',
+      caption: 'Out and about — the best days need no schedule.',
       message: '',
     },
   ],
@@ -158,11 +194,11 @@ export const littleThings = {
   subtitle: 'Three little letters. Tap an envelope.',
   groups: [
     {
-      title: 'Things I love about you',
+      title: 'Reasons you’re the best',
       items: [
-        { label: 'your smile', message: 'It starts small and then takes over your whole face. It is very difficult to stay in a bad mood around it.' },
-        { label: 'your laugh', message: 'The kind that makes other people laugh just because you are. Never change it.' },
-        { label: 'the panda in you', message: 'Panda ears in a shop? Obviously. Zero hesitation, total commitment. The nickname was never a coincidence, {nickname}.' },
+        { label: 'your smile', message: 'It shows up and the whole room gets happier. Seriously contagious — nobody stays grumpy around you.' },
+        { label: 'your laugh', message: 'Loud, real and totally infectious. I’ve laughed at things that weren’t even funny, just because you were laughing.' },
+        { label: 'the panda in you', message: 'Panda ears in a shop? Obviously. You’re always up for something silly, and that’s exactly what makes hanging out with you so much fun, {nickname}!' },
       ],
     },
   ],

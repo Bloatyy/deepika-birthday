@@ -12,6 +12,8 @@ const fmt = (s) => {
   return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 }
 const hintRatio = (o) => (o === 'portrait' ? 9 / 16 : 16 / 9)
+// A clip that was filmed sideways can be turned upright with `rotate: -90` or `90` in content.js
+const isTurned = (rot) => Math.abs(rot || 0) % 180 === 90
 
 /**
  * Coordinates all scenes: only one video plays at a time, the sound choice carries over
@@ -75,6 +77,8 @@ function SceneVideo({ scene, index, total, group, onEnded }) {
   const near = useInView(frameRef, { margin: '700px 0px', once: true }) // start loading shortly before it's seen
   const focused = useInView(frameRef, { amount: 0.6 }) // mostly on screen → eligible to play
 
+  const rot = scene.rotate || 0
+  const turned = isTurned(rot)
   const [ratio, setRatio] = useState(() => hintRatio(scene.orientation))
   const [playing, setPlaying] = useState(false)
   const [muted, setMuted] = useState(true)
@@ -162,7 +166,7 @@ function SceneVideo({ scene, index, total, group, onEnded }) {
           <div
             ref={boxRef}
             className="fs-target group/video relative overflow-hidden bg-black"
-            style={{ aspectRatio: ratio }}
+            style={{ aspectRatio: ratio, containerType: turned ? 'size' : undefined }}
             onClick={(e) => (e.target === e.currentTarget || e.target === videoRef.current) && toggle()}
           >
             <video
@@ -172,11 +176,18 @@ function SceneVideo({ scene, index, total, group, onEnded }) {
               preload="metadata"
               playsInline
               muted
-              className="absolute inset-0 h-full w-full object-contain"
+              className={turned ? 'absolute left-1/2 top-1/2 object-contain' : 'absolute inset-0 h-full w-full object-contain'}
+              style={
+                rot
+                  ? turned
+                    ? { transform: `translate(-50%, -50%) rotate(${rot}deg)`, width: '100cqh', height: '100cqw' }
+                    : { transform: `rotate(${rot}deg)` }
+                  : undefined
+              }
               onLoadedMetadata={(e) => {
                 const v = e.currentTarget
                 setDuration(Number.isFinite(v.duration) ? v.duration : 0)
-                if (v.videoWidth && v.videoHeight) setRatio(v.videoWidth / v.videoHeight) // real shape – never stretched
+                if (v.videoWidth && v.videoHeight) setRatio(turned ? v.videoHeight / v.videoWidth : v.videoWidth / v.videoHeight) // real shape – never stretched
               }}
               onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
               onDurationChange={(e) => Number.isFinite(e.currentTarget.duration) && setDuration(e.currentTarget.duration)}
